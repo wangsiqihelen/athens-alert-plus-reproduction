@@ -55,6 +55,23 @@ class BenchmarkResult:
     report_path: Path
 
 
+def _stable_parquet_schema(frame: pd.DataFrame) -> pa.Schema:
+    """Use a fixed timestamp unit so chunk content cannot change the schema."""
+    inferred = pa.Table.from_pandas(frame, preserve_index=False).schema
+    fields = [
+        pa.field(
+            field.name,
+            pa.timestamp("us", tz=field.type.tz),
+            nullable=field.nullable,
+            metadata=field.metadata,
+        )
+        if pa.types.is_timestamp(field.type)
+        else field
+        for field in inferred
+    ]
+    return pa.schema(fields, metadata=inferred.metadata)
+
+
 def clean_verified_raw_responses(
     manifest_paths: list[str | Path], *, delete: bool = False
 ) -> dict[str, object]:
@@ -533,13 +550,9 @@ def run_continuous_benchmark_from_chunks(
                 else station_states[station_states["station_level"].ne("quiet")]
             )
             if station_schema is None:
-                station_schema = pa.Table.from_pandas(
-                    station_states, preserve_index=False
-                ).schema
+                station_schema = _stable_parquet_schema(station_states)
             if network_schema is None:
-                network_schema = pa.Table.from_pandas(
-                    network_states, preserve_index=False
-                ).schema
+                network_schema = _stable_parquet_schema(network_states)
             station_table = pa.Table.from_pandas(
                 station_output, preserve_index=False, schema=station_schema
             )

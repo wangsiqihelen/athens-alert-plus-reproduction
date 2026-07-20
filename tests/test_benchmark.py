@@ -4,6 +4,8 @@ from pathlib import Path
 
 import pandas as pd
 import pandas.testing as pdt
+import pyarrow as pa
+import pyarrow.parquet as pq
 
 from glealert.alert_plus_config import load_alert_plus_config, load_alert_plus_events
 from glealert.benchmark import (
@@ -48,10 +50,18 @@ def test_continuous_chunks_match_one_shot_and_keep_false_alert_evidence(tmp_path
     )
     chunked_station = pd.read_parquet(tmp_path / "output" / "station_states.parquet")
     chunked_network = pd.read_parquet(tmp_path / "output" / "network_states.parquet")
+    station_schema = pq.read_schema(tmp_path / "output" / "station_states.parquet")
+    assert station_schema.field("station_alert_start_time").type == pa.timestamp(
+        "us", tz="UTC"
+    )
     one_station = compute_canonical_station_states(
         frame, station_n_sigma={"FSMT": 2.0, "INVK": 2.0, "OULU": 2.0}
     )
     one_network = compute_canonical_network_states(one_station)
+    for column in ("timestamp_utc", "station_alert_start_time"):
+        one_station[column] = one_station[column].astype("datetime64[us, UTC]")
+    for column in ("timestamp_utc", "general_alert_time"):
+        one_network[column] = one_network[column].astype("datetime64[us, UTC]")
 
     chunked_station = chunked_station.sort_values(
         ["station", "timestamp_utc"], ignore_index=True
