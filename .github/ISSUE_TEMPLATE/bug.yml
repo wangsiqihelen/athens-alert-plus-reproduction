@@ -1,0 +1,23 @@
+name: Reproducibility or software bug
+description: Report a command failure, broken site link, inconsistent hash, or calculation defect.
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: Include the command, observed output, and expected output.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: OS and Python version
+    validations:
+      required: true
+  - type: textarea
+    id: provenance
+    attributes:
+      label: Relevant hashes or run ID

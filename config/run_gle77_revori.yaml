@@ -1,0 +1,35 @@
+run_id: gle77_revori_ingest_v0
+
+event:
+  name: GLE77
+  extended_start_utc: "2025-11-10T00:00:00Z"
+  extended_end_utc: "2025-11-13T00:00:00Z"
+
+data:
+  base_url: "https://www.nmdb.eu/nest/draw_graph.php"
+  tabchoice: revori
+  dtype: corr_for_efficiency
+  tresolution: 0
+  yunits: 0
+  display_null: 1
+  chunk_hours: 24
+  raw_dir: data/raw_nmdb
+  processed_dir: data/processed
+
+stations:
+  - OULU
+  - SOPO
+  - SOPB
+  - FSMT
+  - INVK
+  - APTY
+  - THUL
+  - YKTK
+  - KERG
+  - NAIN
+  - NEWK
+  - LMKS
+  - AATB
+  - MXCO
+  - ROME
+  - ATHN

@@ -1,0 +1,13 @@
+services:
+  glealert:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - glealert-data:/app/data/live
+    environment:
+      GLEALERT_WEBHOOK_URL: "${GLEALERT_WEBHOOK_URL:-}"
+
+volumes:
+  glealert-data:

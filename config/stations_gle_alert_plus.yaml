@@ -1,0 +1,146 @@
+# Existing debug defaults. These remain unchanged for regression compatibility.
+default_n_sigma: 2.5
+extreme_spike_threshold_pct: 20.0
+alert_cooldown_minutes: 180
+report_output: reports/gle77_station_alerts_v0
+default_station_set: debug_16
+
+n_sigma_sources:
+  souvatzoglou_2014_table_a2:
+    label: "Souvatzoglou et al. 2014 Space Weather, Table A2"
+    doi: "10.1002/2014SW001102"
+    description: "Optimal n value for each NM station contributing to GLE Alert Plus"
+
+station_sets:
+  debug_16:
+    description: current 16-station regression/debug set
+    stations:
+      - OULU
+      - SOPO
+      - SOPB
+      - FSMT
+      - INVK
+      - APTY
+      - THUL
+      - YKTK
+      - KERG
+      - NAIN
+      - NEWK
+      - LMKS
+      - AATB
+      - MXCO
+      - ROME
+      - ATHN
+
+  alert_plus_table_a2:
+    description: published GLE Alert Plus Table A2 station/instrument set
+    n_sigma_source: souvatzoglou_2014_table_a2
+    stations:
+      - AATB
+      - APTY
+      - ARNM
+      - ATHN
+      - BKSN
+      - BURE
+      - CALM
+      - ESOI
+      - FSMT
+      - INVK
+      - IRK2
+      - IRK3
+      - IRKT
+      - JUNG
+      - JUNG1
+      - KERG
+      - KIEL
+      - KIEL2
+      - LMKS
+      - MCMU
+      - MCRL
+      - MGDN
+      - MOSC
+      - MRNY
+      - NAIN
+      - NANM
+      - NEU3
+      - NEWK
+      - NRLK
+      - NVBK
+      - OULU
+      - PWNK
+      - ROME
+      - SANA
+      - SOPB
+      - SOPO
+      - TERA
+      - THUL
+      - TXBY
+      - YKTK
+    station_configs:
+      AATB: {n_sigma: 3.0, n_sigma_source: souvatzoglou_2014_table_a2, display_name: Almaty}
+      APTY: {n_sigma: 2.5, n_sigma_source: souvatzoglou_2014_table_a2, display_name: Apatity}
+      ARNM: {n_sigma: 2.5, n_sigma_source: souvatzoglou_2014_table_a2, display_name: Aragats}
+      ATHN: {n_sigma: 2.5, n_sigma_source: souvatzoglou_2014_table_a2, display_name: Athens}
+      BKSN: {n_sigma: 2.5, n_sigma_source: souvatzoglou_2014_table_a2, display_name: Baksan}
+      BURE: {n_sigma: 2.0, n_sigma_source: souvatzoglou_2014_table_a2, display_name: Plateau de Bure}
+      CALM:
+        n_sigma: 2.0
+        n_sigma_source: souvatzoglou_2014_table_a2
+        display_name: Castilla-La Mancha
+        source_table_code: CaLMa
+      ESOI: {n_sigma: 2.5, n_sigma_source: souvatzoglou_2014_table_a2, display_name: ESOI-TAU}
+      FSMT: {n_sigma: 2.0, n_sigma_source: souvatzoglou_2014_table_a2, display_name: Fort Smith}
+      INVK: {n_sigma: 2.0, n_sigma_source: souvatzoglou_2014_table_a2, display_name: Inuvik}
+      IRK2: {n_sigma: 2.5, n_sigma_source: souvatzoglou_2014_table_a2, display_name: Irkutsk}
+      IRK3: {n_sigma: 2.5, n_sigma_source: souvatzoglou_2014_table_a2, display_name: Irkutsk}
+      IRKT: {n_sigma: 2.5, n_sigma_source: souvatzoglou_2014_table_a2, display_name: Irkutsk}
+      JUNG:
+        n_sigma: 4.5
+        n_sigma_source: souvatzoglou_2014_table_a2
+        display_name: Jungfraujoch
+        note: "Table A2 prints 4.5; preserve as published, but flag for manual verification because text says scanned n range was 1 to 4."
+      JUNG1: {n_sigma: 2.5, n_sigma_source: souvatzoglou_2014_table_a2, display_name: Jungfraujoch}
+      KERG: {n_sigma: 2.5, n_sigma_source: souvatzoglou_2014_table_a2, display_name: Kerguelen}
+      KIEL: {n_sigma: 2.5, n_sigma_source: souvatzoglou_2014_table_a2, display_name: Kiel}
+      KIEL2: {n_sigma: 2.5, n_sigma_source: souvatzoglou_2014_table_a2, display_name: Kiel}
+      LMKS: {n_sigma: 2.5, n_sigma_source: souvatzoglou_2014_table_a2, display_name: Lomnicky stit}
+      MCMU: {n_sigma: 2.0, n_sigma_source: souvatzoglou_2014_table_a2, display_name: McMurdo}
+      MCRL: {n_sigma: 2.5, n_sigma_source: souvatzoglou_2014_table_a2, display_name: Mobile CR Laboratory}
+      MGDN: {n_sigma: 2.5, n_sigma_source: souvatzoglou_2014_table_a2, display_name: Magadan}
+      MOSC: {n_sigma: 2.5, n_sigma_source: souvatzoglou_2014_table_a2, display_name: Moscow}
+      MRNY: {n_sigma: 2.5, n_sigma_source: souvatzoglou_2014_table_a2, display_name: Mirny}
+      NAIN: {n_sigma: 2.5, n_sigma_source: souvatzoglou_2014_table_a2, display_name: Nain}
+      NANM: {n_sigma: 3.0, n_sigma_source: souvatzoglou_2014_table_a2, display_name: Nor-Amberd}
+      NEU3: {n_sigma: 2.5, n_sigma_source: souvatzoglou_2014_table_a2, display_name: Neumayer III}
+      NEWK: {n_sigma: 2.0, n_sigma_source: souvatzoglou_2014_table_a2, display_name: Newark}
+      NRLK: {n_sigma: 2.5, n_sigma_source: souvatzoglou_2014_table_a2, display_name: Norilsk}
+      NVBK: {n_sigma: 2.0, n_sigma_source: souvatzoglou_2014_table_a2, display_name: Novosibirsk}
+      OULU: {n_sigma: 2.0, n_sigma_source: souvatzoglou_2014_table_a2, display_name: Oulu}
+      PWNK: {n_sigma: 2.0, n_sigma_source: souvatzoglou_2014_table_a2, display_name: Peawanuck}
+      ROME: {n_sigma: 2.5, n_sigma_source: souvatzoglou_2014_table_a2, display_name: Rome}
+      SANA: {n_sigma: 2.5, n_sigma_source: souvatzoglou_2014_table_a2, display_name: Sanae}
+      SOPB: {n_sigma: 2.5, n_sigma_source: souvatzoglou_2014_table_a2, display_name: South Pole Bare}
+      SOPO: {n_sigma: 2.5, n_sigma_source: souvatzoglou_2014_table_a2, display_name: South Pole}
+      TERA: {n_sigma: 2.5, n_sigma_source: souvatzoglou_2014_table_a2, display_name: Terre Adelie}
+      THUL: {n_sigma: 2.0, n_sigma_source: souvatzoglou_2014_table_a2, display_name: Thule}
+      TXBY: {n_sigma: 3.0, n_sigma_source: souvatzoglou_2014_table_a2, display_name: Tixie}
+      YKTK: {n_sigma: 2.5, n_sigma_source: souvatzoglou_2014_table_a2, display_name: Yakutsk}
+
+# Provisional values used only by debug_16. These remain unchanged.
+stations:
+  OULU: {n_sigma: 2.5}
+  SOPO: {n_sigma: 2.5}
+  SOPB: {n_sigma: 2.5}
+  FSMT: {n_sigma: 2.5}
+  INVK: {n_sigma: 2.5}
+  APTY: {n_sigma: 2.5}
+  THUL: {n_sigma: 2.5}
+  YKTK: {n_sigma: 2.5}
+  KERG: {n_sigma: 2.5}
+  NAIN: {n_sigma: 2.5}
+  NEWK: {n_sigma: 2.5}
+  LMKS: {n_sigma: 2.5}
+  AATB: {n_sigma: 2.5}
+  MXCO: {n_sigma: 2.5}
+  ROME: {n_sigma: 2.5}
+  ATHN: {n_sigma: 2.5}

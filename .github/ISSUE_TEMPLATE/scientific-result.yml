@@ -1,0 +1,39 @@
+name: Scientific result or event discussion
+description: Discuss a GLE event, threshold trace, data difference, or reproduction discrepancy.
+title: "[Event] "
+labels: [scientific-review]
+body:
+  - type: input
+    id: event
+    attributes:
+      label: Event and data mode
+      placeholder: GLE72, historical_ori
+    validations:
+      required: true
+  - type: input
+    id: run
+    attributes:
+      label: Run ID or config hash
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: Observation
+      description: State the minute, station, expected behavior, and evidence page or CSV row.
+    validations:
+      required: true
+  - type: textarea
+    id: interpretation
+    attributes:
+      label: Proposed interpretation
+      description: Separate data, specification, implementation, and scientific hypotheses.
+  - type: checkboxes
+    id: boundaries
+    attributes:
+      label: Scope check
+      options:
+        - label: I am not treating historical_ori or offline_revori as a real-time replay.
+          required: true
+        - label: I have not changed Table A2 parameters to fit this event.
+          required: true

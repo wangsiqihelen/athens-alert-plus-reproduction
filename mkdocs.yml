@@ -1,0 +1,72 @@
+site_name: Athens Alert+ Offline Reproduction
+site_description: Auditable offline reproduction and GLE59-GLE77 validation of the 2014 Athens Alert+ method
+site_url: https://wangsiqihelen.github.io/athens-alert-plus-reproduction/
+repo_name: athens-alert-plus-reproduction
+repo_url: https://github.com/wangsiqihelen/athens-alert-plus-reproduction
+theme:
+  name: material
+  language: en
+  palette:
+    - scheme: default
+      primary: blue grey
+      accent: deep orange
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      primary: blue grey
+      accent: orange
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+extra_css:
+  - assets/stylesheets/extra.css
+nav:
+  - Home: index.md
+  - Method:
+      - Algorithm: method.md
+      - Formal specification: alert_plus_2014_spec.md
+      - Glossary: glossary.md
+      - Athens comparison: athens-comparison.md
+  - Data and validation:
+      - Data and provenance: data.md
+      - Validation protocol: validation.md
+      - Limitations: limitations.md
+  - Event results:
+      - Aggregate results: generated/aggregate.md
+      - Development GLE59–71: generated/development.md
+      - Post-publication GLE72–77: generated/post_publication.md
+      - GLE59: generated/events/gle59.md
+      - GLE60: generated/events/gle60.md
+      - GLE61: generated/events/gle61.md
+      - GLE62: generated/events/gle62.md
+      - GLE63: generated/events/gle63.md
+      - GLE64: generated/events/gle64.md
+      - GLE65: generated/events/gle65.md
+      - GLE66: generated/events/gle66.md
+      - GLE67: generated/events/gle67.md
+      - GLE68: generated/events/gle68.md
+      - GLE69: generated/events/gle69.md
+      - GLE70: generated/events/gle70.md
+      - GLE71: generated/events/gle71.md
+      - GLE72: generated/events/gle72.md
+      - GLE73: generated/events/gle73.md
+      - GLE74: generated/events/gle74.md
+      - GLE75: generated/events/gle75.md
+      - GLE76: generated/events/gle76.md
+      - GLE77: generated/events/gle77.md
+  - Reproduce: reproducibility.md
+  - Project:
+      - Acknowledgements: acknowledgements.md
+      - Documentation license: LICENSE.md

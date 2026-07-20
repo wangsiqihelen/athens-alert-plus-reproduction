@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gle-alert-replica"
+version = "0.1.0"
+description = "Offline reproduction and validation of the 2014 Athens GLE Alert+ method"
+requires-python = ">=3.11"
+dependencies = [
+  "matplotlib>=3.8",
+  "pandas>=2.1",
+  "pyarrow>=14",
+  "PyYAML>=6",
+  "requests>=2.31",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+docs = ["mkdocs>=1.6,<2", "mkdocs-material>=9.5"]
+
+[project.scripts]
+glealert = "glealert.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

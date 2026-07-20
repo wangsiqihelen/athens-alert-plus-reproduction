@@ -1,0 +1,11 @@
+Athens Alert+ Offline Reproduction
+Copyright 2026 the project contributors
+
+This is an independent research implementation and is not affiliated with or
+endorsed by the Athens Neutron Monitor Station, NMDB, or the individual neutron
+monitor providers.
+
+The software implements a method described by Souvatzoglou et al. (2014),
+doi:10.1002/2014SW001102. The publication and underlying NMDB measurements are
+not distributed under the Apache License. NMDB data remain property of their
+individual providers and are subject to provider terms and attribution.

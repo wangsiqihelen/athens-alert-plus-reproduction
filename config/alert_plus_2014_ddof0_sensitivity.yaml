@@ -1,0 +1,31 @@
+spec_id: athens_gle_alert_plus_2014_ddof0_sensitivity_v1
+station_config: stations_gle_alert_plus.yaml
+event_catalog: alert_plus_events.yaml
+station_set: alert_plus_table_a2
+
+algorithm:
+  baseline_minutes: 60
+  baseline_delay_minutes: 5
+  baseline_required_points: 60
+  standard_deviation_ddof: 0
+  station_alert_consecutive_points: 3
+  station_alert_hold_minutes: 15
+  network_alert_min_stations: 3
+  network_alert_window_minutes: 15
+  qc_mode: canonical
+  station_cooldown_minutes: null
+  network_cooldown_minutes: null
+
+data:
+  base_url: "https://www.nmdb.eu/nest/draw_graph.php"
+  dtype: corr_for_efficiency
+  tresolution: 0
+  yunits: 0
+  display_null: 1
+  chunk_hours: 24
+  raw_dir: data/raw_nmdb
+
+sensitivity_only:
+  parameter: standard_deviation_ddof
+  value: 0
+  reason: "The 2014 paper does not state the sample/population standard-deviation convention. This configuration must not be reported as canonical."

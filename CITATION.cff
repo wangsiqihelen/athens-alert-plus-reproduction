@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the software and the 2014 Alert+ paper."
+title: "Athens Alert+ Offline Reproduction"
+type: software
+version: 0.1.0
+date-released: 2026-07-19
+license: Apache-2.0
+authors:
+  - name: "Athens Alert+ Offline Reproduction contributors"
+abstract: "An independent, auditable offline reproduction of the 2014 Athens GLE Alert+ neutron-monitor method."
+preferred-citation:
+  type: article
+  title: "Optimizing the real-time ground level enhancement alert system based on neutron monitor measurements: Introducing GLE Alert Plus"
+  authors:
+    - family-names: Souvatzoglou
+      given-names: G.
+    - family-names: Papaioannou
+      given-names: A.
+    - family-names: Mavromichalaki
+      given-names: H.
+    - family-names: Dimitroulakos
+      given-names: J.
+    - family-names: Sarlanis
+      given-names: C.
+  year: 2014
+  journal: Space Weather
+  volume: 12
+  start: 633
+  end: 649
+  doi: 10.1002/2014SW001102

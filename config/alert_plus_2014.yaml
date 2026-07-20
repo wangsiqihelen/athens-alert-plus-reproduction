@@ -1,0 +1,33 @@
+spec_id: athens_gle_alert_plus_2014_v1
+station_config: stations_gle_alert_plus.yaml
+event_catalog: alert_plus_events.yaml
+station_set: alert_plus_table_a2
+
+algorithm:
+  baseline_minutes: 60
+  baseline_delay_minutes: 5
+  baseline_required_points: 60
+  standard_deviation_ddof: 1
+  station_alert_consecutive_points: 3
+  station_alert_hold_minutes: 15
+  network_alert_min_stations: 3
+  network_alert_window_minutes: 15
+  qc_mode: canonical
+  station_cooldown_minutes: null
+  network_cooldown_minutes: null
+
+data:
+  base_url: "https://www.nmdb.eu/nest/draw_graph.php"
+  dtype: corr_for_efficiency
+  tresolution: 0
+  yunits: 0
+  display_null: 1
+  chunk_hours: 24
+  raw_dir: data/raw_nmdb
+
+published_spec:
+  title: "Optimizing the real-time ground level enhancement alert system based on neutron monitor measurements: Introducing GLE Alert Plus"
+  doi: "10.1002/2014SW001102"
+  n_sigma_source: souvatzoglou_2014_table_a2
+  standard_deviation_note: "The paper does not state the sample/population convention. ddof=1 preserves the existing implementation; ddof=0 is sensitivity-only."
+  jung_note: "Table A2 prints JUNG n=4.5 although the parameter-search text states a scan from 1 to 4."
