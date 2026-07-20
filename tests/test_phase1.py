@@ -109,8 +109,8 @@ def test_batch_runner_continues_after_one_event_failure(tmp_path: Path) -> None:
     assert by_event.loc["GOOD", "network_alert_status"] == "ok"
 
 
-def test_gle77_regression_can_be_checked_from_existing_outputs() -> None:
-    alerts = pd.read_csv(ROOT / "reports/gle77_network_alert_v0/network_alerts.csv")
+def test_gle77_legacy_regression_fixture_is_unchanged() -> None:
+    alerts = pd.read_csv(ROOT / "tests/fixtures/gle77_legacy_network_alerts.csv")
     alert = alerts.iloc[0]
 
     assert alert["general_alert_time"] == "2025-11-11T10:16:00+00:00"

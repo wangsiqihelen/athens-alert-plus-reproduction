@@ -484,6 +484,8 @@ def run_continuous_benchmark_from_chunks(
     destination.mkdir(parents=True, exist_ok=True)
     station_writer: pq.ParquetWriter | None = None
     network_writer: pq.ParquetWriter | None = None
+    station_schema: pa.Schema | None = None
+    network_schema: pa.Schema | None = None
     event_outputs: list[pd.DataFrame] = []
     false_evidence: list[pd.DataFrame] = []
     counts = {"watch": 0, "warning": 0, "alert": 0}
@@ -530,13 +532,20 @@ def run_continuous_benchmark_from_chunks(
                 if store_station_states == "all"
                 else station_states[station_states["station_level"].ne("quiet")]
             )
-            station_schema = pa.Table.from_pandas(
-                station_states, preserve_index=False
-            ).schema
+            if station_schema is None:
+                station_schema = pa.Table.from_pandas(
+                    station_states, preserve_index=False
+                ).schema
+            if network_schema is None:
+                network_schema = pa.Table.from_pandas(
+                    network_states, preserve_index=False
+                ).schema
             station_table = pa.Table.from_pandas(
                 station_output, preserve_index=False, schema=station_schema
             )
-            network_table = pa.Table.from_pandas(network_states, preserve_index=False)
+            network_table = pa.Table.from_pandas(
+                network_states, preserve_index=False, schema=network_schema
+            )
             if station_writer is None:
                 station_writer = pq.ParquetWriter(
                     destination

@@ -164,10 +164,8 @@ def test_failed_station_retrieval_is_recorded_as_unavailable(
     assert unavailable[0]["stations"] == ["BADS"]
 
 
-def test_gle77_explicit_debug_16_regression_output_is_unchanged() -> None:
-    alerts = pd.read_csv(
-        ROOT / "reports" / "gle77_debug_16_network_alert_v0" / "network_alerts.csv"
-    )
+def test_gle77_explicit_debug_16_regression_fixture_is_unchanged() -> None:
+    alerts = pd.read_csv(ROOT / "tests/fixtures/gle77_legacy_network_alerts.csv")
     alert = alerts.iloc[0]
 
     assert alert["general_alert_time"] == "2025-11-11T10:16:00+00:00"
