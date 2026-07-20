@@ -27,7 +27,7 @@
 
 ![Threshold evidence](../assets/gle68/threshold_evidence.png)
 
-Selected stations: `PWNK, NEWK, LMKS, INVK, APTY`. [Compact evidence CSV](../data/gle68_evidence.csv).
+Selected stations: `PWNK, NEWK, LMKS, INVK, APTY`. [Compact evidence CSV](../data/gle68_evidence.csv). [See all stations](gle68/stations/index.md).
 
 ## Interpretation
 

@@ -27,7 +27,7 @@
 
 ![Threshold evidence](../assets/gle76/threshold_evidence.png)
 
-Selected stations: `INVK, THUL, SOPB, KERG, YKTK`. [Compact evidence CSV](../data/gle76_evidence.csv).
+Selected stations: `INVK, THUL, SOPB, KERG, YKTK`. [Compact evidence CSV](../data/gle76_evidence.csv). [See all stations](gle76/stations/index.md).
 
 ## Interpretation
 

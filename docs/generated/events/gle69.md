@@ -27,7 +27,7 @@
 
 ![Threshold evidence](../assets/gle69/threshold_evidence.png)
 
-Selected stations: `MCMU, NEWK, MOSC, NAIN, OULU`. [Compact evidence CSV](../data/gle69_evidence.csv).
+Selected stations: `MCMU, NEWK, MOSC, NAIN, OULU`. [Compact evidence CSV](../data/gle69_evidence.csv). [See all stations](gle69/stations/index.md).
 
 ## Interpretation
 

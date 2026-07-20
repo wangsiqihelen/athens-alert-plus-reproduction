@@ -27,7 +27,7 @@
 
 ![Threshold evidence](../assets/gle59/threshold_evidence.png)
 
-Selected stations: `APTY, OULU, KERG, KIEL, MCMU`. [Compact evidence CSV](../data/gle59_evidence.csv).
+Selected stations: `APTY, OULU, KERG, KIEL, MCMU`. [Compact evidence CSV](../data/gle59_evidence.csv). [See all stations](gle59/stations/index.md).
 
 ## Interpretation
 

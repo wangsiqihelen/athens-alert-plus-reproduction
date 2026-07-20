@@ -27,7 +27,7 @@
 
 ![Threshold evidence](../assets/gle64/threshold_evidence.png)
 
-Selected stations: `APTY, FSMT, MCMU, INVK, PWNK`. [Compact evidence CSV](../data/gle64_evidence.csv).
+Selected stations: `APTY, FSMT, MCMU, INVK, PWNK`. [Compact evidence CSV](../data/gle64_evidence.csv). [See all stations](gle64/stations/index.md).
 
 ## Interpretation
 

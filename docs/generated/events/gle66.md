@@ -27,7 +27,7 @@
 
 ![Threshold evidence](../assets/gle66/threshold_evidence.png)
 
-Selected stations: `MCMU, KIEL, NEWK, LMKS, FSMT`. [Compact evidence CSV](../data/gle66_evidence.csv).
+Selected stations: `MCMU, KIEL, NEWK, LMKS, FSMT`. [Compact evidence CSV](../data/gle66_evidence.csv). [See all stations](gle66/stations/index.md).
 
 ## Interpretation
 

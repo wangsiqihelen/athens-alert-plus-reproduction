@@ -27,7 +27,7 @@
 
 ![Threshold evidence](../assets/gle74/threshold_evidence.png)
 
-Selected stations: `OULU, SOPB, SOPO, THUL, LMKS`. [Compact evidence CSV](../data/gle74_evidence.csv).
+Selected stations: `OULU, SOPB, SOPO, THUL, LMKS`. [Compact evidence CSV](../data/gle74_evidence.csv). [See all stations](gle74/stations/index.md).
 
 ## Interpretation
 
