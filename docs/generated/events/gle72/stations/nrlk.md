@@ -1,6 +1,6 @@
 # GLE72 · NRLK
 
-[← Back to the GLE72 40-station overview](../../gle72.md)
+[← Back to the GLE72 40-station overview](index.md)
 
 ## Station result
 

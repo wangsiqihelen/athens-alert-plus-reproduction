@@ -67,6 +67,7 @@ nav:
       - GLE76: generated/events/gle76.md
       - GLE77: generated/events/gle77.md
   - Reproduce: reproducibility.md
+  - GitHub: https://github.com/wangsiqihelen/athens-alert-plus-reproduction
   - Project:
       - Acknowledgements: acknowledgements.md
       - Documentation license: LICENSE.md

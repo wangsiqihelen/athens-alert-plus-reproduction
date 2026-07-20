@@ -27,7 +27,7 @@
 
 ![Threshold evidence](../assets/gle60/threshold_evidence.png)
 
-Selected stations: `FSMT, MCMU, AATB, PWNK, NAIN`. [Compact evidence CSV](../data/gle60_evidence.csv).
+Selected stations: `FSMT, MCMU, AATB, PWNK, NAIN`. [Compact evidence CSV](../data/gle60_evidence.csv). [See all stations](gle60/stations/index.md).
 
 ## Interpretation
 

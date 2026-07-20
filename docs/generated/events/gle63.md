@@ -27,7 +27,7 @@
 
 ![Threshold evidence](../assets/gle63/threshold_evidence.png)
 
-Selected stations: `APTY, OULU, NAIN, MCMU, FSMT`. [Compact evidence CSV](../data/gle63_evidence.csv).
+Selected stations: `APTY, OULU, NAIN, MCMU, FSMT`. [Compact evidence CSV](../data/gle63_evidence.csv). [See all stations](gle63/stations/index.md).
 
 ## Interpretation
 

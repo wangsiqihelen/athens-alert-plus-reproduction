@@ -27,7 +27,7 @@
 
 ![Threshold evidence](../assets/gle73/threshold_evidence.png)
 
-Selected stations: `SOPB, SOPO, FSMT, PWNK, THUL`. [Compact evidence CSV](../data/gle73_evidence.csv).
+Selected stations: `SOPB, SOPO, FSMT, PWNK, THUL`. [Compact evidence CSV](../data/gle73_evidence.csv). [See all stations](gle73/stations/index.md).
 
 ## Interpretation
 

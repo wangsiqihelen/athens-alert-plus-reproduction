@@ -27,7 +27,7 @@
 
 ![Threshold evidence](../assets/gle70/threshold_evidence.png)
 
-Selected stations: `KERG, KIEL, MOSC, OULU, APTY`. [Compact evidence CSV](../data/gle70_evidence.csv).
+Selected stations: `KERG, KIEL, MOSC, OULU, APTY`. [Compact evidence CSV](../data/gle70_evidence.csv). [See all stations](gle70/stations/index.md).
 
 ## Interpretation
 

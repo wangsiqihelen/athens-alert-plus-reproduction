@@ -27,7 +27,7 @@
 
 ![Threshold evidence](../assets/gle71/threshold_evidence.png)
 
-Selected stations: `MRNY, APTY, SOPB, OULU, SOPO`. [Compact evidence CSV](../data/gle71_evidence.csv).
+Selected stations: `MRNY, APTY, SOPB, OULU, SOPO`. [Compact evidence CSV](../data/gle71_evidence.csv). [See all stations](gle71/stations/index.md).
 
 ## Interpretation
 

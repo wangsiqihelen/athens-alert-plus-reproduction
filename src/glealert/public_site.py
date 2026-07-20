@@ -30,11 +30,6 @@ SUMMARY_COLUMNS = [
     "offline_revori_available_stations", "offline_revori_coverage",
 ]
 
-# Full per-station pages are being introduced event by event so the public
-# presentation can be reviewed before expanding it to the complete catalog.
-DETAILED_EVENT_IDS = {"GLE72", "GLE77"}
-
-
 def _hash(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as handle:
@@ -292,7 +287,7 @@ def _station_detail_page(
     expected = event.expected_station_alerts.get(station)
     lines = [
         f"# {event.event_id} · {station}", "",
-        f"[← Back to the {event.event_id} 40-station overview](../../{event.event_id.lower()}.md)",
+        f"[← Back to the {event.event_id} 40-station overview](index.md)",
         "", "## Station result", "",
         "| Field | historical_ori (primary) | offline_revori (sensitivity) |",
         "|---|---:|---:|",
@@ -339,6 +334,39 @@ def _station_detail_page(
         "- `Quiet`, `Watch`, `Warning`, and `Alert` correspond to maximum runs of 0, 1, 2, and at least 3 consecutive strict exceedances.",
         "- The chart is derived from the canonical station-time calculation; it does not represent Athens server or arrival timing.",
         "- Full NMDB source archives are not redistributed on this website.", "",
+    ])
+    return "\n".join(lines)
+
+
+def _station_overview_page(
+    event: AlertPlusEvent, station_overview: pd.DataFrame
+) -> str:
+    slug = event.event_id.lower()
+    lines = [
+        f"# {event.event_id} · All 40 neutron-monitor stations", "",
+        f"[← Back to {event.event_id}](../../{slug}.md)", "",
+        "`historical_ori` is the primary result. Open a station to inspect its",
+        "measurement, baseline mean, threshold, exceedances, Alert hold and the",
+        "`offline_revori` sensitivity comparison.", "",
+        "Station state is the maximum station-level run in the evaluation window:",
+        "Watch means one strict threshold exceedance, Warning means two consecutive",
+        "strict exceedances, and Alert means three or more consecutive strict",
+        "exceedances followed by the fixed 15-minute Station Alert hold.", "",
+        "| Station | Athens Station Alert | n_sigma | ori state | ori max run | ori first Alert | revori state |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for row in station_overview.itertuples(index=False):
+        expected = event.expected_station_alerts.get(row.station)
+        lines.append(
+            f"| [{row.station}]({row.station.lower()}.md) | "
+            f"{_clock(expected)} | "
+            f"{_number(row.historical_ori_n_sigma, 1)} | "
+            f"**{row.historical_ori_status}** | {row.historical_ori_max_run} | "
+            f"{_clock(row.historical_ori_first_alert)} | "
+            f"{row.offline_revori_status} |"
+        )
+    lines.extend([
+        "", f"[Download the derived 40-station summary](../../../data/{slug}_station_summary.csv).", "",
     ])
     return "\n".join(lines)
 
@@ -433,7 +461,6 @@ def _event_page(
     ori: dict[str, object],
     revised: dict[str, object],
     selected: list[str],
-    station_overview: pd.DataFrame | None = None,
 ) -> str:
     slug = event.event_id.lower()
     status = (
@@ -463,30 +490,8 @@ def _event_page(
         f"![Station Alert timeline](../assets/{slug}/station_alerts.png)", "",
         f"![Network state](../assets/{slug}/network_state.png)", "",
         f"![Threshold evidence](../assets/{slug}/threshold_evidence.png)", "",
-        f"Selected stations: `{', '.join(selected)}`. [Compact evidence CSV](../data/{slug}_evidence.csv).",
+        f"Selected stations: `{', '.join(selected)}`. [Compact evidence CSV](../data/{slug}_evidence.csv). [See all stations]({slug}/stations/index.md).",
     ]
-    if station_overview is not None:
-        lines.extend([
-            "", "## All 40 neutron-monitor stations", "",
-            "`historical_ori` is the primary result. Open a station to inspect its",
-            "measurement, baseline mean, threshold, exceedances, Alert hold and the",
-            "`offline_revori` sensitivity comparison.", "",
-            "| Station | Athens Station Alert | n_sigma | ori state | ori max run | ori first Alert | revori state |",
-            "|---|---:|---:|---:|---:|---:|---:|",
-        ])
-        for row in station_overview.itertuples(index=False):
-            expected = event.expected_station_alerts.get(row.station)
-            lines.append(
-                f"| [{row.station}]({slug}/stations/{row.station.lower()}.md) | "
-                f"{_clock(expected)} | "
-                f"{_number(row.historical_ori_n_sigma, 1)} | "
-                f"**{row.historical_ori_status}** | {row.historical_ori_max_run} | "
-                f"{_clock(row.historical_ori_first_alert)} | "
-                f"{row.offline_revori_status} |"
-            )
-        lines.extend([
-            "", f"[Download the derived 40-station summary](../data/{slug}_station_summary.csv).",
-        ])
     lines.extend([
         "", "## Interpretation", "",
         f"- Maximum stations in the 15-minute General Alert window: `{max_count}`.",
@@ -578,41 +583,42 @@ def build_public_site(
         asset_dir = destination / "assets" / event_id.lower()
         asset_dir.mkdir()
         selected = _plots(ori, event, asset_dir)
-        overview = None
-        if event_id in DETAILED_EVENT_IDS:
-            slug = event_id.lower()
-            overview = _station_overview(ori, revised)
-            if len(overview) != 40:
-                raise ValueError(
-                    f"{event_id} station overview has {len(overview)} rows, expected 40"
-                )
-            station_page_dir = destination / "events" / slug / "stations"
-            station_asset_dir = asset_dir / "stations"
-            station_page_dir.mkdir(parents=True)
-            station_asset_dir.mkdir(parents=True)
-            for station in overview["station"].astype(str):
-                _station_plot(
-                    station, event, ori, revised,
-                    station_asset_dir / f"{station.lower()}.png",
-                )
-                (station_page_dir / f"{station.lower()}.md").write_text(
-                    _station_detail_page(station, event, ori, revised), encoding="utf-8"
-                )
-            export = overview.drop(
-                columns=[
-                    "historical_ori_alert_starts",
-                    "offline_revori_alert_starts",
-                ]
-            ).copy()
-            for column in (
-                "historical_ori_first_alert", "offline_revori_first_alert"
-            ):
-                export[column] = export[column].map(_iso)
-            export.to_csv(
-                destination / "data" / f"{slug}_station_summary.csv", index=False
+        slug = event_id.lower()
+        overview = _station_overview(ori, revised)
+        if len(overview) != 40:
+            raise ValueError(
+                f"{event_id} station overview has {len(overview)} rows, expected 40"
             )
+        station_page_dir = destination / "events" / slug / "stations"
+        station_asset_dir = asset_dir / "stations"
+        station_page_dir.mkdir(parents=True)
+        station_asset_dir.mkdir(parents=True)
+        for station in overview["station"].astype(str):
+            _station_plot(
+                station, event, ori, revised,
+                station_asset_dir / f"{station.lower()}.png",
+            )
+            (station_page_dir / f"{station.lower()}.md").write_text(
+                _station_detail_page(station, event, ori, revised), encoding="utf-8"
+            )
+        (station_page_dir / "index.md").write_text(
+            _station_overview_page(event, overview), encoding="utf-8"
+        )
+        export = overview.drop(
+            columns=[
+                "historical_ori_alert_starts",
+                "offline_revori_alert_starts",
+            ]
+        ).copy()
+        for column in (
+            "historical_ori_first_alert", "offline_revori_first_alert"
+        ):
+            export[column] = export[column].map(_iso)
+        export.to_csv(
+            destination / "data" / f"{slug}_station_summary.csv", index=False
+        )
         (destination / "events" / f"{event_id.lower()}.md").write_text(
-            _event_page(event, ori, revised, selected, overview), encoding="utf-8"
+            _event_page(event, ori, revised, selected), encoding="utf-8"
         )
         records.append({
             "event_id": event_id, "validation_group": event.validation_group,

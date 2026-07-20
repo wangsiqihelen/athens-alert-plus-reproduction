@@ -1,6 +1,6 @@
 # GLE77 · YKTK
 
-[← Back to the GLE77 40-station overview](../../gle77.md)
+[← Back to the GLE77 40-station overview](index.md)
 
 ## Station result
 

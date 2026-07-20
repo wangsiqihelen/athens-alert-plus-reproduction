@@ -27,7 +27,7 @@
 
 ![Threshold evidence](../assets/gle62/threshold_evidence.png)
 
-Selected stations: `PWNK, FSMT, MCMU, INVK, NAIN`. [Compact evidence CSV](../data/gle62_evidence.csv).
+Selected stations: `PWNK, FSMT, MCMU, INVK, NAIN`. [Compact evidence CSV](../data/gle62_evidence.csv). [See all stations](gle62/stations/index.md).
 
 ## Interpretation
 

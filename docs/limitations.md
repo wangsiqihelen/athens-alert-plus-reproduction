@@ -20,8 +20,10 @@
   while a transient dropout can suppress threshold computation or consecutive
   exceedance counts. Spike-aware filtering is retained only in `legacy_qc`
   sensitivity runs and is not mixed into canonical results.
-- The frozen 2014 network omits newer high-altitude polar stations that may be
-  important for weak recent events.
+- The frozen 2014 network omits newer high-altitude polar stations, for example
+  Dome C `DOMC`/`DOMB`, that may be important for weak recent events. Adding
+  those stations would be an extended-network sensitivity test rather than part
+  of the canonical 2014 reproduction.
 - GLE72 remains an FN even though Athens reported a General Alert. Current
   archived data produce Station Alerts at THUL and INVK but not a third
   qualifying station in the 15-minute window.
